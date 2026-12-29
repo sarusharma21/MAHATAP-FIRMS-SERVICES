@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14243a"><title>LEDGERLY V5 — Loan & Credit Ledger</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="brand"><span class="brand-mark">L</span><span>LEDGERLY <small>V5 · PERSONAL LEDGER</small></span></div>
+  <div class="side-caption">PEOPLE DIRECTORY</div>
+  <input id="personSearch" class="search" placeholder="⌕  Search people…" autocomplete="off">
+  <div id="peopleList" class="people-list"></div>
+  <button id="addPersonBtn" class="outline-btn full">＋ Add a person</button>
+  <div class="sidebar-bottom"><span id="connectionDot" class="dot offline"></span><span id="connectionText">Not signed in</span></div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div><div class="eyebrow">PERSONAL FINANCE RECORDS</div><h1>Loan &amp; Credit Ledger</h1></div>
+    <div class="top-actions"><button id="exportBackupBtn" class="btn secondary">Backup JSON</button><button id="importBackupBtn" class="btn secondary">Restore</button><input id="restoreFile" type="file" accept="application/json" hidden><button id="signInBtn" class="btn secondary">Sign in with Google</button><button id="signOutBtn" class="btn secondary" hidden>Sign out</button></div>
+  </header>
+  <div id="notice" class="notice">Demo mode: records are stored in this browser until Firebase is configured and you sign in.</div>
+  <section id="welcome" class="welcome" hidden><h2>Select or add a person</h2><p>Create a person on the left to begin recording loans and repayments.</p></section>
+  <section id="personView" hidden>
+    <div class="person-header">
+      <div class="profile"><div id="personAvatar" class="avatar large">A</div><div><h2 id="personName">Person</h2><p id="personMeta">Individual ledger</p></div></div>
+      <div class="header-buttons"><button id="editPersonBtn" class="btn secondary">Edit person</button><button id="addLoanBtn" class="btn primary">＋ New loan</button></div>
+    </div>
+    <div class="stats">
+      <article class="stat"><span>PRINCIPAL GIVEN</span><strong id="totalPrincipal">₹0.00</strong><small>Sum of original loans</small></article>
+      <article class="stat"><span>REPAYMENTS RECEIVED</span><strong id="totalPayments">₹0.00</strong><small>All linked payments</small></article>
+      <article class="stat"><span>OUTSTANDING DUE</span><strong id="totalDue">₹0.00</strong><small>Remaining principal + accrued interest</small></article>
+    </div>
+    <div class="workspace">
+      <section class="panel loans-panel">
+        <div class="panel-heading"><div><h3>Individual loans</h3><p>Each loan has its own rate, dates and repayment history.</p></div><span id="loanCount" class="muted-label"></span></div>
+        <div id="loanCards" class="loan-cards"></div>
+      </section>
+      <section class="panel detail-panel">
+        <div class="panel-heading"><div><h3 id="selectedLoanTitle">Loan details</h3><p id="selectedLoanSub">Select a loan to inspect its ledger.</p></div><button id="addPaymentBtn" class="btn primary" disabled>＋ Add repayment</button></div>
+        <div id="loanSummary" class="loan-summary empty-state">Select a loan to see its calculations.</div>
+        <div class="table-scroll"><table><thead><tr><th>Date</th><th>Entry</th><th>Details</th><th>Amount</th></tr></thead><tbody id="loanTransactions"></tbody></table></div>
+        <div class="panel-footer">Interest uses daily simple interest on outstanding principal. A repayment first pays accrued interest, then reduces principal. No compounding.</div>
+      </section>
+    </div>
+    <section class="panel report-panel"><div class="panel-heading"><div><h3>Reports &amp; statements</h3><p>Export this person's records for your own files.</p></div><div class="report-actions"><button id="csvBtn" class="btn secondary">Export CSV</button><button id="pdfBtn" class="btn secondary">Download PDF statement</button></div></div></section>
+  </section>
+</main>
+</div>
+
+<div id="modalBackdrop" class="modal-backdrop" hidden><section class="modal" role="dialog" aria-modal="true"><header><h2 id="modalTitle">Add person</h2><button id="modalClose" class="icon-btn" aria-label="Close">×</button></header><p id="modalDescription" class="modal-desc"></p><form id="modalForm"><div id="modalFields"></div><div class="modal-actions"><button type="button" id="modalCancel" class="btn secondary">Cancel</button><button type="submit" class="btn primary">Save</button></div></form></section></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script><script type="module" src="js/app.js"></script>
+</body></html>

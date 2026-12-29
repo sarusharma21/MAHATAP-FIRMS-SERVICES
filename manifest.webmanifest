@@ -1,0 +1,9 @@
+{
+  "name": "LEDGERLY Loan & Credit Ledger",
+  "short_name": "LEDGERLY",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f5f9",
+  "theme_color": "#14243a",
+  "icons": []
+}
